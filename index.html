@@ -368,7 +368,7 @@ function home(){
       <div class="rt ${p.n===t.ids.length?"done":""}">${p.n?`${p.n}/${t.ids.length}`:""}</div><div class="chev">${IC.r}</div></button>`;}).join("");
   const wl=wlearnStat(wpool(["all"]));
   h+=`</div><div class="sh">단어장</div><div class="list">
-    <button class="li" id="goWst"><div class="ic">🧠</div><div class="tx"><b>단어 학습</b><span>플래시카드 · ${wl.total}단어 중 ${wl.studied}단어 학습${wl.c3?` · 3회 이상 ${wl.c3}`:""}</span></div><div class="chev">${IC.r}</div></button>`;
+    <button class="li" id="goWst"><div class="ic">🐥</div><div class="tx"><b>단어 학습</b><span>플래시카드 · ${wl.total}단어 중 ${wl.studied}단어 학습${wl.c3?` · 3회 이상 ${wl.c3}`:""}</span></div><div class="chev">${IC.r}</div></button>`;
   const bmAll=LS.get("bm",{});
   h+=DATA.tests.map(t=>{const n=t.words.filter(([w])=>bmAll[w.toLowerCase()]).length;
     return `<button class="li" data-voc="${t.key}"><div class="ic">📘</div><div class="tx"><b>${esc(t.name)} 단어장</b><span>${t.words.length}단어${n?` · 북마크 ${n}`:""}</span></div><div class="chev">${IC.r}</div></button>`;}).join("");
@@ -617,7 +617,7 @@ function words(which,st){
     return `<div class="wrow"><button class="big ${on?"on":""}" data-bm="${i}" aria-label="북마크">${IC.bm}</button>
       <div class="body"><div class="p1 ${st.mode==="mean"?"k":""}">${esc(p1)}</div>${show?`<div class="p2" ${st.mode!=="both"?`data-hide="${i}"`:""}>${esc(p2)}</div>`:`<button class="hid" data-open="${i}">?</button>`}</div></div>`;}).join("");
   view.innerHTML=h;
-  setBottom(`<button class="btn" id="wgo">🧠 이 단어장으로 단어 학습</button>`);
+  setBottom(`<button class="btn" id="wgo">🐥 이 단어장으로 단어 학습</button>`);
   $("wgo").onclick=()=>{LS.set("wsrc",[my?"my":which]);go(wordStudy);};
   const re=()=>words(which,st);
   view.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;st.open={};LS.set("vmode",st.mode);re();});

@@ -1,6 +1,6 @@
 /* TOEIC 학습 앱 service worker — offline app shell */
 /* ⚠ 무엇이든 수정하면 아래 CACHE 를 "toeic-" + data/list.js 의 APP_VERSION 과 같은 값으로 올릴 것 */
-const CACHE = "toeic-2026-11-30-v1";   // data/list.js 의 APP_VERSION 과 같은 값
+const CACHE = "toeic-2026-11-30-v2";   // data/list.js 의 APP_VERSION 과 같은 값
 const SHELL = [
   "./",
   "./index.html",
